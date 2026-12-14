@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Plantilla PWA Android en pantalla completa.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <title>Immersive PWA</title>
+  <style>
+    :root { color-scheme: dark; --bg:#08090d; --panel:#12141c; --muted:#9295a3; --accent:#a78bfa; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; background:var(--bg); color:#f8f8fc; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body { min-height:100svh; min-height:100dvh; overflow-x:hidden; }
+    .app { min-height:100svh; min-height:100dvh; display:flex; flex-direction:column; padding: max(22px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)); }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:750; letter-spacing:.13em; font-size:.88rem; }
+    .mark { width:38px; height:38px; display:grid; place-items:center; border-radius:13px; background:#1c1e29; color:var(--accent); border:1px solid #303243; }
+    .status { border:1px solid #294638; color:#9be5b7; background:#102219; padding:7px 11px; border-radius:999px; font-size:.72rem; font-weight:700; letter-spacing:.06em; }
+    main { width:100%; max-width:520px; margin:auto; padding:52px 0; text-align:center; }
+    .orb { width:92px; height:92px; border-radius:28px; margin:0 auto 28px; display:grid; place-items:center; background:radial-gradient(circle at 30% 25%,#29213e,#151722 65%); border:1px solid #39304e; box-shadow:0 0 65px #9b7cf01c; }
+    .orb svg { width:43px; height:43px; }
+    h1 { font-size:clamp(2.35rem,11vw,3.6rem); line-height:1.03; letter-spacing:-.065em; margin:0; font-weight:780; }
+    h1 span { color:var(--accent); }
+    .lead { color:var(--muted); line-height:1.65; max-width:330px; margin:18px auto 30px; font-size:.98rem; }
+    .actions { display:flex; flex-direction:column; gap:11px; max-width:330px; margin:auto; }
+    button { min-height:52px; border:0; border-radius:15px; padding:0 18px; font:inherit; font-weight:700; cursor:pointer; }
+    .primary { background:#a78bfa; color:#100c1b; box-shadow:0 8px 28px #a78bfa25; }
+    .secondary { color:#e7e5ef; background:#171923; border:1px solid #2b2e3b; }
+    button:active { transform:scale(.985); }
+    .hint { min-height:20px; color:#9b9eaa; font-size:.8rem; margin-top:17px; line-height:1.5; }
+    .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:390px; margin:40px auto 0; text-align:left; }
+    .tile { padding:16px; background:var(--panel); border:1px solid #242733; border-radius:17px; }
+    .tile b { display:block; font-size:.9rem; margin:9px 0 4px; }
+    .tile small { color:var(--muted); font-size:.75rem; }
+    footer { text-align:center; color:#666a78; font-size:.68rem; letter-spacing:.12em; }
+    @media (prefers-reduced-motion:no-preference) { .orb { animation: float 5s ease-in-out infinite; } @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="mark" aria-hidden="true">✦</div> IMMERSIVE</div>
+    <div class="status">PWA READY</div>
+  </header>
+  <main>
+    <div class="orb" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M17 7H10a3 3 0 0 0-3 3v7M31 7h7a3 3 0 0 1 3 3v7M41 31v7a3 3 0 0 1-3 3h-7M7 31v7a3 3 0 0 0 3 3h7" stroke="#B9A4FF" stroke-width="3.2" stroke-linecap="round"/><path d="M17 24h14M24 17v14" stroke="#B9A4FF" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+    <h1>Tu espacio.<br><span>Sin límites.</span></h1>
+    <p class="lead">Una base limpia y reutilizable para construir tu próxima aplicación Android en una experiencia inmersiva.</p>
+    <div class="actions">
+      <button class="primary" id="installBtn" hidden>Instalar aplicación</button>
+      <button class="secondary" id="fullscreenBtn">Activar pantalla completa</button>
+    </div>
+    <div class="hint" id="hint" role="status" aria-live="polite">Para una experiencia sin barras, instala la PWA y ábrela desde su icono.</div>
+    <div class="tiles">
+      <div class="tile"><span>◈</span><b>Diseño oscuro</b><small>Interfaz minimalista y vertical</small></div>
+      <div class="tile"><span>⌗</span><b>Lista para crecer</b><small>Espacio para tu propio contenido</small></div>
+    </div>
+  </main>
+  <footer>ANDROID · IMMERSIVE WEB EXPERIENCE</footer>
+</div>
+<script>
+  const hint = document.getElementById('hint');
+  const fsButton = document.getElementById('fullscreenBtn');
+  const installButton = document.getElementById('installBtn');
+  let deferredPrompt = null;
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {
+      hint.textContent = 'No se pudo activar el modo sin conexión. La página sigue funcionando.';
+    }));
+  }
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installButton.hidden = false;
+  });
+
+  installButton.addEventListener('click', async () => {
+    if (!deferredPrompt) {
+      hint.textContent = 'En Chrome: menú ⋮ → Instalar aplicación o Añadir a pantalla principal.';
+      return;
+    }
+    deferredPrompt.prompt();
+    const result = await deferredPrompt.userChoice;
+    hint.textContent = result.outcome === 'accepted' ? '¡Listo! Busca el icono en tu pantalla de inicio.' : 'Puedes instalarla más tarde desde el menú de Chrome.';
+    deferredPrompt = null;
+    installButton.hidden = true;
+  });
+
+  fsButton.addEventListener('click', async () => {
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+        hint.textContent = 'Pantalla completa activada. Desliza desde el borde para mostrar los controles del sistema.';
+      } else if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        hint.textContent = 'Pantalla completa desactivada.';
+      } else {
+        hint.textContent = 'Este navegador no permite activar fullscreen desde esta vista. Instala la PWA y ábrela desde su icono.';
+      }
+    } catch (e) {
+      hint.textContent = 'El navegador no permitió fullscreen. Instala la PWA para abrirla en modo inmersivo.';
+    }
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    fsButton.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Activar pantalla completa';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installButton.hidden = true;
+    hint.textContent = 'Aplicación instalada. Ábrela desde el icono para usar el modo fullscreen de la PWA.';
+  });
+
+  if (window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: standalone)').matches) {
+    hint.textContent = 'Aplicación abierta. Tu contenido ya puede ocupar la pantalla completa.';
+  }
+</script>
+</body>
+</html>
