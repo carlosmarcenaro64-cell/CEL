@@ -1,125 +1,142 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="Plantilla PWA Android en pantalla completa.">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon-192.png">
-  <title>Immersive PWA</title>
-  <style>
-    :root { color-scheme: dark; --bg:#08090d; --panel:#12141c; --muted:#9295a3; --accent:#a78bfa; }
-    * { box-sizing:border-box; }
-    html, body { margin:0; min-height:100%; background:var(--bg); color:#f8f8fc; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
-    body { min-height:100svh; min-height:100dvh; overflow-x:hidden; }
-    .app { min-height:100svh; min-height:100dvh; display:flex; flex-direction:column; padding: max(22px, env(safe-area-inset-top)) 22px max(22px, env(safe-area-inset-bottom)); }
-    header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .brand { display:flex; align-items:center; gap:11px; font-weight:750; letter-spacing:.13em; font-size:.88rem; }
-    .mark { width:38px; height:38px; display:grid; place-items:center; border-radius:13px; background:#1c1e29; color:var(--accent); border:1px solid #303243; }
-    .status { border:1px solid #294638; color:#9be5b7; background:#102219; padding:7px 11px; border-radius:999px; font-size:.72rem; font-weight:700; letter-spacing:.06em; }
-    main { width:100%; max-width:520px; margin:auto; padding:52px 0; text-align:center; }
-    .orb { width:92px; height:92px; border-radius:28px; margin:0 auto 28px; display:grid; place-items:center; background:radial-gradient(circle at 30% 25%,#29213e,#151722 65%); border:1px solid #39304e; box-shadow:0 0 65px #9b7cf01c; }
-    .orb svg { width:43px; height:43px; }
-    h1 { font-size:clamp(2.35rem,11vw,3.6rem); line-height:1.03; letter-spacing:-.065em; margin:0; font-weight:780; }
-    h1 span { color:var(--accent); }
-    .lead { color:var(--muted); line-height:1.65; max-width:330px; margin:18px auto 30px; font-size:.98rem; }
-    .actions { display:flex; flex-direction:column; gap:11px; max-width:330px; margin:auto; }
-    button { min-height:52px; border:0; border-radius:15px; padding:0 18px; font:inherit; font-weight:700; cursor:pointer; }
-    .primary { background:#a78bfa; color:#100c1b; box-shadow:0 8px 28px #a78bfa25; }
-    .secondary { color:#e7e5ef; background:#171923; border:1px solid #2b2e3b; }
-    button:active { transform:scale(.985); }
-    .hint { min-height:20px; color:#9b9eaa; font-size:.8rem; margin-top:17px; line-height:1.5; }
-    .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:390px; margin:40px auto 0; text-align:left; }
-    .tile { padding:16px; background:var(--panel); border:1px solid #242733; border-radius:17px; }
-    .tile b { display:block; font-size:.9rem; margin:9px 0 4px; }
-    .tile small { color:var(--muted); font-size:.75rem; }
-    footer { text-align:center; color:#666a78; font-size:.68rem; letter-spacing:.12em; }
-    @media (prefers-reduced-motion:no-preference) { .orb { animation: float 5s ease-in-out infinite; } @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<meta name="description" content="Experiencia web cinematográfica activada mediante NFC.">
+<title>Experiencia</title>
+<style>
+:root{color-scheme:dark;--bg:#05060a;--violet:#a78bfa;--cyan:#79e7ff;--muted:#9298aa}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#f7f7fb;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100svh;min-height:100dvh;overflow:hidden}
+#cinema{position:fixed;inset:0;z-index:5;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#11152a 0,#080a13 38%,#030408 78%);transition:opacity .9s ease,visibility .9s}
+#cinema.done{opacity:0;visibility:hidden;pointer-events:none}
+.grid{position:absolute;inset:-30%;opacity:.17;background-image:linear-gradient(#8c8dff22 1px,transparent 1px),linear-gradient(90deg,#8c8dff22 1px,transparent 1px);background-size:42px 42px;transform:perspective(500px) rotateX(62deg) scale(1.7);mask-image:radial-gradient(ellipse,black,transparent 68%)}
+.scanline{position:absolute;left:0;right:0;height:2px;top:-5%;background:linear-gradient(90deg,transparent,var(--cyan),#fff, var(--violet),transparent);box-shadow:0 0 18px 4px #68dcff99;animation:scan 2.3s ease-in-out infinite}
+@keyframes scan{0%{top:5%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:95%;opacity:0}}
+.ring{position:absolute;width:min(70vw,330px);aspect-ratio:1;border:1px solid #8f8aff55;border-radius:50%;box-shadow:0 0 60px #8271ff18,inset 0 0 60px #8271ff12;animation:pulse 2.6s ease-in-out infinite}
+.ring:before,.ring:after{content:"";position:absolute;inset:12%;border:1px dashed #7de7ff66;border-radius:50%;animation:spin 12s linear infinite}
+.ring:after{inset:25%;border-style:solid;border-color:#a78bfa66;animation-direction:reverse;animation-duration:8s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.06);filter:brightness(1.5)}}
+.core{position:relative;text-align:center;width:min(82vw,390px);padding:24px}
+.logo{width:66px;height:66px;margin:0 auto 26px;border:1px solid #8e8aff88;border-radius:21px;display:grid;place-items:center;background:#16172b99;box-shadow:0 0 35px #8b7bff44}
+.logo svg{width:34px}
+.kicker{font-size:.65rem;letter-spacing:.32em;color:#a5a9bd;font-weight:700}
+h1{font-size:clamp(1.7rem,8vw,2.5rem);letter-spacing:.16em;margin:14px 0 8px;font-weight:650}
+.sub{color:#9ba3b8;font-size:.76rem;letter-spacing:.18em}
+.progress{height:2px;background:#24283b;margin:30px auto 12px;width:76%;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 12px var(--cyan);animation:load 8s linear forwards}
+@keyframes load{to{width:100%}}
+.counter{font-variant-numeric:tabular-nums;color:#d5d8e7;font-size:.7rem;letter-spacing:.18em}
+.sound{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:20px;right:20px;text-align:center;color:#777f94;font-size:.7rem;line-height:1.5}
+#soundBtn{display:none;margin:8px auto 0;border:1px solid #4c4b70;background:#17172a;color:#eee;padding:9px 14px;border-radius:30px}
+#site{min-height:100svh;min-height:100dvh;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 20%,#17132b,#08090e 65%)}
+.content{width:min(100%,520px);text-align:center}
+.content .eyebrow{color:var(--violet);letter-spacing:.25em;font-size:.7rem}
+.content h2{font-size:clamp(2rem,9vw,3.3rem);letter-spacing:-.05em;margin:15px 0}
+.content p{color:var(--muted);line-height:1.7}
+.content .placeholder{border:1px solid #29283c;background:#10111b;border-radius:22px;padding:30px;margin-top:28px}
+#fullscreenBtn{margin-top:18px;background:#a78bfa;color:#100c1b;border:0;padding:12px 18px;border-radius:13px;font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="brand"><div class="mark" aria-hidden="true">✦</div> IMMERSIVE</div>
-    <div class="status">PWA READY</div>
-  </header>
-  <main>
-    <div class="orb" aria-hidden="true">
-      <svg viewBox="0 0 48 48" fill="none"><path d="M17 7H10a3 3 0 0 0-3 3v7M31 7h7a3 3 0 0 1 3 3v7M41 31v7a3 3 0 0 1-3 3h-7M7 31v7a3 3 0 0 0 3 3h7" stroke="#B9A4FF" stroke-width="3.2" stroke-linecap="round"/><path d="M17 24h14M24 17v14" stroke="#B9A4FF" stroke-width="2.4" stroke-linecap="round"/></svg>
+<section id="cinema" aria-label="Secuencia de inicio">
+  <div class="grid"></div><div class="ring"></div><div class="scanline"></div>
+  <div class="core">
+    <div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M14 5H8a3 3 0 0 0-3 3v6M26 5h6a3 3 0 0 1 3 3v6M35 26v6a3 3 0 0 1-3 3h-6M5 26v6a3 3 0 0 0 3 3h6" stroke="#B9A4FF" stroke-width="2.5" stroke-linecap="round"/><path d="M20 12v16M12 20h16" stroke="#79E7FF" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="kicker">NFC CONNECTION ESTABLISHED</div>
+    <h1>INITIALIZING</h1>
+    <div class="sub">PREPARANDO EXPERIENCIA</div>
+    <div class="progress"><span></span></div>
+    <div class="counter" id="counter">08.0</div>
+  </div>
+  <div class="sound">Secuencia de inicio · Audio sujeto a permisos del navegador
+    <button id="soundBtn" type="button">Activar sonido</button>
+  </div>
+</section>
+
+<main id="site" hidden>
+  <div class="content">
+    <div class="eyebrow">CONEXIÓN COMPLETADA</div>
+    <h2>Bienvenido.</h2>
+    <p>La experiencia web está lista. Reemplaza este contenido por tu página, catálogo, presentación o sistema.</p>
+    <div class="placeholder">
+      <div style="font-size:2rem;color:#a78bfa">✦</div>
+      <strong>Tu contenido comienza aquí</strong>
+      <p style="font-size:.85rem;margin-bottom:0">Este espacio es una plantilla universal para Android y iPhone.</p>
     </div>
-    <h1>Tu espacio.<br><span>Sin límites.</span></h1>
-    <p class="lead">Una base limpia y reutilizable para construir tu próxima aplicación Android en una experiencia inmersiva.</p>
-    <div class="actions">
-      <button class="primary" id="installBtn" hidden>Instalar aplicación</button>
-      <button class="secondary" id="fullscreenBtn">Activar pantalla completa</button>
-    </div>
-    <div class="hint" id="hint" role="status" aria-live="polite">Para una experiencia sin barras, instala la PWA y ábrela desde su icono.</div>
-    <div class="tiles">
-      <div class="tile"><span>◈</span><b>Diseño oscuro</b><small>Interfaz minimalista y vertical</small></div>
-      <div class="tile"><span>⌗</span><b>Lista para crecer</b><small>Espacio para tu propio contenido</small></div>
-    </div>
-  </main>
-  <footer>ANDROID · IMMERSIVE WEB EXPERIENCE</footer>
-</div>
+    <button id="fullscreenBtn">Pantalla completa</button>
+  </div>
+</main>
+
 <script>
-  const hint = document.getElementById('hint');
-  const fsButton = document.getElementById('fullscreenBtn');
-  const installButton = document.getElementById('installBtn');
-  let deferredPrompt = null;
+(() => {
+  const cinema = document.getElementById('cinema');
+  const site = document.getElementById('site');
+  const counter = document.getElementById('counter');
+  const soundBtn = document.getElementById('soundBtn');
+  let audioCtx, soundStarted = false;
 
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {
-      hint.textContent = 'No se pudo activar el modo sin conexión. La página sigue funcionando.';
-    }));
-  }
-
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    deferredPrompt = event;
-    installButton.hidden = false;
-  });
-
-  installButton.addEventListener('click', async () => {
-    if (!deferredPrompt) {
-      hint.textContent = 'En Chrome: menú ⋮ → Instalar aplicación o Añadir a pantalla principal.';
-      return;
-    }
-    deferredPrompt.prompt();
-    const result = await deferredPrompt.userChoice;
-    hint.textContent = result.outcome === 'accepted' ? '¡Listo! Busca el icono en tu pantalla de inicio.' : 'Puedes instalarla más tarde desde el menú de Chrome.';
-    deferredPrompt = null;
-    installButton.hidden = true;
-  });
-
-  fsButton.addEventListener('click', async () => {
+  // Los navegadores móviles suelen bloquear audio no solicitado por una interacción.
+  // Se intenta iniciar; si se bloquea, se ofrece un botón discreto.
+  async function startSound() {
     try {
-      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        await document.documentElement.requestFullscreen();
-        hint.textContent = 'Pantalla completa activada. Desliza desde el borde para mostrar los controles del sistema.';
-      } else if (document.fullscreenElement) {
-        await document.exitFullscreen();
-        hint.textContent = 'Pantalla completa desactivada.';
-      } else {
-        hint.textContent = 'Este navegador no permite activar fullscreen desde esta vista. Instala la PWA y ábrela desde su icono.';
-      }
-    } catch (e) {
-      hint.textContent = 'El navegador no permitió fullscreen. Instala la PWA para abrirla en modo inmersivo.';
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) throw new Error('Audio no disponible');
+      audioCtx = audioCtx || new Ctx();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.10, now + 0.8);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+      master.connect(audioCtx.destination);
+      // Tono sintético suave de escáner; no se descarga ni reproduce música de terceros.
+      [110,164.81,220].forEach((freq,i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i === 1 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.linearRampToValueAtTime(freq*1.5, now+2.4);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.18/(i+1), now+0.7);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now+3.7);
+        osc.connect(gain); gain.connect(master);
+        osc.start(now); osc.stop(now+3.9);
+      });
+      soundStarted = true;
+      soundBtn.style.display = 'none';
+    } catch(e) {
+      soundBtn.style.display = 'inline-block';
     }
-  });
-
-  document.addEventListener('fullscreenchange', () => {
-    fsButton.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Activar pantalla completa';
-  });
-
-  window.addEventListener('appinstalled', () => {
-    installButton.hidden = true;
-    hint.textContent = 'Aplicación instalada. Ábrela desde el icono para usar el modo fullscreen de la PWA.';
-  });
-
-  if (window.matchMedia('(display-mode: fullscreen)').matches || window.matchMedia('(display-mode: standalone)').matches) {
-    hint.textContent = 'Aplicación abierta. Tu contenido ya puede ocupar la pantalla completa.';
   }
+
+  soundBtn.addEventListener('click', startSound);
+  startSound();
+
+  const start = performance.now();
+  const duration = 8000;
+  function tick(now) {
+    const elapsed = Math.min(now - start, duration);
+    counter.textContent = ((duration - elapsed) / 1000).toFixed(1).padStart(4,'0');
+    if (elapsed < duration) requestAnimationFrame(tick);
+    else {
+      site.hidden = false;
+      requestAnimationFrame(() => cinema.classList.add('done'));
+      document.body.style.overflow = 'auto';
+    }
+  }
+  requestAnimationFrame(tick);
+
+  document.getElementById('fullscreenBtn').addEventListener('click', async () => {
+    try {
+      if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+    } catch(e) { /* fullscreen no permitido: la página sigue funcionando */ }
+  });
+})();
 </script>
 </body>
 </html>
